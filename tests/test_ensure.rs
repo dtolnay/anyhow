@@ -507,6 +507,18 @@ fn test_whitespace() {
         test,
         "Condition failed: `\"\" == format!(\"{:#?}\", point)`",
     );
+
+    #[derive(PartialEq)]
+    pub struct Newline;
+
+    impl Debug for Newline {
+        fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
+            formatter.write_str("\n")
+        }
+    }
+
+    let test = || Ok(ensure!(Newline != Newline));
+    assert_err(test, "Condition failed: `Newline != Newline`");
 }
 
 #[test]
