@@ -155,4 +155,35 @@ mod tests {
 
         assert_eq!(expected, output);
     }
+
+    #[test]
+    fn multiple_writes() {
+        let expected = "    2: verify this\n       and that";
+        let mut output = String::new();
+        let mut indented = Indented {
+            inner: &mut output,
+            number: Some(2),
+            started: false,
+        };
+
+        indented.write_str("verify").unwrap();
+        indented.write_str(" this\nand ").unwrap();
+        indented.write_str("that").unwrap();
+
+        assert_eq!(expected, output);
+
+        let expected = "    verify this\n    and that";
+        let mut output = String::new();
+        let mut indented = Indented {
+            inner: &mut output,
+            number: None,
+            started: false,
+        };
+
+        indented.write_str("verify").unwrap();
+        indented.write_str(" this\nand ").unwrap();
+        indented.write_str("that").unwrap();
+
+        assert_eq!(expected, output);
+    }
 }
