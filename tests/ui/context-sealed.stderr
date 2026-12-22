@@ -1,0 +1,21 @@
+error[E0277]: the trait bound `Result<i32, ParseIntError>: anyhow::context::private::Sealed<Foo, Bar>` is not satisfied
+   --> tests/ui/context-sealed.rs:7:36
+    |
+  7 | impl anyhow::Context<Foo, Bar> for Result<i32, std::num::ParseIntError> {
+    |                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `anyhow::context::private::Sealed<Foo, Bar>` is not implemented for `Result<i32, ParseIntError>`
+    |
+help: the trait `Sealed<Foo, Bar>` is not implemented for `Result<i32, ParseIntError>`
+      but trait `Sealed<i32, ParseIntError>` is implemented for it
+   --> src/context.rs:195:5
+    |
+195 |     impl<T, E> Sealed<T, E> for Result<T, E> where E: ext::StdError {}
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+note: required by a bound in `anyhow::Context`
+   --> src/lib.rs:616:26
+    |
+616 | pub trait Context<T, E>: context::private::Sealed<T, E> {
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Context`
+    = note: `Context` is a "sealed trait", because to implement it you also need to implement `anyhow::context::private::Sealed`, which is not accessible; this is usually done to force you to use one of the provided types that already implement it
+    = help: the following types implement the trait:
+              std::result::Result<T, E>
+              std::option::Option<T>
