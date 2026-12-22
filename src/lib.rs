@@ -613,7 +613,7 @@ pub type Result<T, E = Error> = core::result::Result<T, E>;
 ///         # panic!("expected downcast to succeed");
 ///     }
 ///     ```
-pub trait Context<T, E>: context::private::Sealed {
+pub trait Context<T, E>: context::private::Sealed<T, E> {
     /// Wrap the error value with additional context.
     fn context<C>(self, context: C) -> Result<T, Error>
     where
