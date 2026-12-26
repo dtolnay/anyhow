@@ -40,7 +40,7 @@ impl ErrorImpl {
             }
         }
 
-        #[cfg(feature = "std")]
+        #[cfg(all(feature = "std", not(target_family = "wasm")))]
         {
             use alloc::string::ToString;
             use std::backtrace::BacktraceStatus;

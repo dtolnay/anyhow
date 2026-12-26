@@ -4,14 +4,14 @@ pub(crate) use std::backtrace::Backtrace;
 #[cfg(not(feature = "std"))]
 pub(crate) enum Backtrace {}
 
-#[cfg(feature = "std")]
+#[cfg(all(feature = "std", not(target_family = "wasm")))]
 macro_rules! backtrace {
     () => {
         Some(std::backtrace::Backtrace::capture())
     };
 }
 
-#[cfg(not(feature = "std"))]
+#[cfg(any(not(feature = "std"), target_family = "wasm"))]
 macro_rules! backtrace {
     () => {
         None
