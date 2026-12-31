@@ -18,12 +18,12 @@ note: the traits `std::error::Error` and `std::fmt::Display` must be implemented
  --> $RUST/core/src/fmt/mod.rs
   |
   | pub trait Display: PointeeSized {
-  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |           ^^^^^^^
   |
  ::: $RUST/core/src/error.rs
   |
   | pub trait Error: Debug + Display {
-  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |           ^^^^^
   = help: items from traits can only be used if the trait is implemented and in scope
   = note: the following traits define an item `anyhow_kind`, perhaps you need to implement one of them:
           candidate #1: `anyhow::__private::kind::AdhocKind`
