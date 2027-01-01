@@ -67,3 +67,15 @@ fn test_clone() {
     assert!(chain.next().is_none());
     assert!(chain.next_back().is_none());
 }
+
+#[test]
+fn test_fused() {
+    fn assert_fused<T: core::iter::FusedIterator>(_: &T) {}
+
+    let e = error();
+    let mut chain = e.chain();
+    assert_fused(&chain);
+    assert_eq!(4, chain.by_ref().count());
+    assert!(chain.next().is_none());
+    assert!(chain.next_back().is_none());
+}

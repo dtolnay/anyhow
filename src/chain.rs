@@ -1,5 +1,6 @@
 use self::ChainState::*;
 use crate::StdError;
+use core::iter::FusedIterator;
 
 #[cfg(any(feature = "std", not(anyhow_no_core_error)))]
 use alloc::vec::{self, Vec};
@@ -72,6 +73,8 @@ impl DoubleEndedIterator for Chain<'_> {
         }
     }
 }
+
+impl FusedIterator for Chain<'_> {}
 
 impl ExactSizeIterator for Chain<'_> {
     fn len(&self) -> usize {
