@@ -410,6 +410,44 @@ fn test_path() {
     let test = || Ok(ensure!(E::U::<u8,>>E::U));
     assert_err(test, "Condition failed: `E::U::<u8,> > E::U` (U vs U)");
 
+    #[rustfmt::skip]
+    let test = || Ok(ensure!(E::U::<Option<u8>>>E::U));
+    assert_err(
+        test,
+        "Condition failed: `E::U::<Option<u8>> > E::U` (U vs U)",
+    );
+
+    #[rustfmt::skip]
+    let test = || Ok(ensure!(E::U::<Option<Option<u8>>>>E::U));
+    assert_err(
+        test,
+        "Condition failed: `E::U::<Option<Option<u8>>> > E::U` (U vs U)",
+    );
+
+    let test = || Ok(ensure!(Generic::<Option<u8>> != Generic));
+    assert_err(
+        test,
+        "Condition failed: `Generic::<Option<u8>> != Generic` (Generic vs Generic)",
+    );
+
+    let test = || Ok(ensure!(Generic::<Option<Option<u8>>> != Generic));
+    assert_err(
+        test,
+        "Condition failed: `Generic::<Option<Option<u8>>> != Generic` (Generic vs Generic)",
+    );
+
+    let test = || Ok(ensure!(Generic::<Option<Option<Option<u8>>>> != Generic));
+    assert_err(
+        test,
+        "Condition failed: `Generic::<Option<Option<Option<u8>>>> != Generic` (Generic vs Generic)",
+    );
+
+    let test = || Ok(ensure!(Option::<Option<u8>>::None != None));
+    assert_err(
+        test,
+        "Condition failed: `Option::<Option<u8>>::None != None` (None vs None)",
+    );
+
     let test = || Ok(ensure!(Generic::<dyn Debug + Sync> != Generic));
     assert_err(
         test,
@@ -489,6 +527,12 @@ fn test_trailer() {
         test,
         "Condition failed: `err.is::<<str as ToOwned>::Owned>() == true` (false vs true)",
     );
+
+    let test = || Ok(ensure!(err.is::<Box<u8>>() == true));
+    assert_err(
+        test,
+        "Condition failed: `err.is::<Box<u8>>() == true` (false vs true)",
+    );
 }
 
 #[test]
@@ -554,6 +598,12 @@ fn test_as() {
     assert_err(
         test,
         "Condition failed: `0 as *const () as *mut _ == 1 as *mut ()` (0x0 vs 0x1)",
+    );
+
+    let test = || Ok(ensure!(0 as *const Option<Option<u8>> != 0 as *const _));
+    assert_err(
+        test,
+        "Condition failed: `0 as *const Option<Option<u8>> != 0 as *const _` (0x0 vs 0x0)",
     );
 
     let s = "";
