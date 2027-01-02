@@ -186,8 +186,8 @@ impl Write for Quoted<&mut fmt::Formatter<'_>> {
 pub(crate) mod private {
     use super::*;
 
-    pub trait Sealed {}
+    pub trait Sealed<T, E> {}
 
-    impl<T, E> Sealed for Result<T, E> where E: ext::StdError {}
-    impl<T> Sealed for Option<T> {}
+    impl<T, E> Sealed<T, E> for Result<T, E> where E: ext::StdError {}
+    impl<T> Sealed<T, Infallible> for Option<T> {}
 }
